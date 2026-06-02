@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototype Media Video Interaktif</title>
+  <meta name="description" content="Prototype media pembelajaran video interaktif berbasis web dengan YouTube dan GitHub Pages." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div>
+        <p class="eyebrow">Prototype Skripsi Pengembangan</p>
+        <h1>Media Pembelajaran Video Interaktif Berbasis Web</h1>
+        <p class="lead">
+          Uji coba konsep: video YouTube berhenti otomatis pada waktu tertentu,
+          menampilkan pertanyaan, memberi feedback, lalu melanjutkan video.
+        </p>
+      </div>
+      <div class="header-card">
+        <strong>Status Prototype</strong>
+        <span id="readyStatus">Memuat player...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <aside class="sidebar" aria-label="Navigasi media">
+      <nav>
+        <a href="#petunjuk">Petunjuk</a>
+        <a href="#tujuan">Tujuan</a>
+        <a href="#materi">Materi Singkat</a>
+        <a href="#video">Video Interaktif</a>
+        <a href="#latihan">Latihan</a>
+        <a href="#rangkuman">Rangkuman</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <section id="petunjuk" class="panel">
+        <h2>Petunjuk Penggunaan</h2>
+        <ol>
+          <li>Klik tombol play pada video.</li>
+          <li>Video akan berhenti otomatis pada beberapa titik.</li>
+          <li>Jawab pertanyaan yang muncul.</li>
+          <li>Baca feedback, lalu klik <strong>Lanjutkan Video</strong>.</li>
+          <li>Setelah video selesai, lihat skor dan kerjakan latihan.</li>
+        </ol>
+      </section>
+
+      <section id="tujuan" class="panel">
+        <h2>Tujuan Pembelajaran</h2>
+        <p>Setelah menggunakan media ini, peserta didik diharapkan mampu:</p>
+        <ul class="check-list">
+          <li>memahami alur belajar melalui video interaktif;</li>
+          <li>menjawab pertanyaan pada titik tertentu dalam video;</li>
+          <li>menerima umpan balik langsung berdasarkan jawaban;</li>
+          <li>menyelesaikan latihan setelah menonton video.</li>
+        </ul>
+      </section>
+
+      <section id="materi" class="panel">
+        <h2>Materi Singkat</h2>
+        <p>
+          Bagian ini masih contoh. Pada media asli, isi bagian ini dengan ringkasan materi,
+          gambar pendukung, istilah penting, atau langkah kerja sebelum siswa menonton video.
+        </p>
+        <div class="info-grid">
+          <article>
+            <h3>1. Konsep</h3>
+            <p>Media interaktif membantu siswa aktif merespons materi, bukan hanya menonton secara pasif.</p>
+          </article>
+          <article>
+            <h3>2. Video</h3>
+            <p>Video menjadi inti pembelajaran, tetapi tetap didukung materi, kuis, dan rangkuman.</p>
+          </article>
+          <article>
+            <h3>3. Feedback</h3>
+            <p>Setiap jawaban sebaiknya diberi umpan balik agar siswa tahu alasan benar atau salah.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="video" class="panel video-panel">
+        <div class="section-title-row">
+          <div>
+            <h2>Video Interaktif</h2>
+            <p class="muted">Video sudah memakai link YouTube Anda: https://youtu.be/AMTD-kuhesM</p>
+          </div>
+          <button id="resetBtn" class="secondary-btn" type="button">Reset Progress</button>
+        </div>
+
+        <div class="video-shell">
+          <div id="player" class="player"></div>
+        </div>
+
+        <div class="progress-card">
+          <div>
+            <strong>Progress Interaksi</strong>
+            <p id="progressText">Belum ada pertanyaan dijawab.</p>
+          </div>
+          <div class="score-badge">
+            Skor: <span id="scoreText">0</span>
+          </div>
+        </div>
+
+        <div id="completeBox" class="complete-box hidden">
+          <h3>Video selesai 🎉</h3>
+          <p id="finalScoreText"></p>
+          <p>Prototype berhasil jika pertanyaan muncul otomatis dan video bisa lanjut setelah dijawab.</p>
+        </div>
+      </section>
+
+      <section id="latihan" class="panel">
+        <h2>Latihan Setelah Video</h2>
+        <p>
+          Bagian ini contoh latihan biasa setelah video. Pada versi final, latihan dapat dibuat
+          5–10 soal dengan skor otomatis.
+        </p>
+
+        <div class="simple-quiz" data-answer="b">
+          <p><strong>Contoh soal:</strong> Mengapa feedback penting dalam media pembelajaran interaktif?</p>
+          <button type="button" data-choice="a">A. Agar tampilan web lebih ramai</button>
+          <button type="button" data-choice="b">B. Agar siswa mengetahui alasan jawabannya benar atau salah</button>
+          <button type="button" data-choice="c">C. Agar video menjadi lebih panjang</button>
+          <p class="simple-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="rangkuman" class="panel">
+        <h2>Rangkuman</h2>
+        <ul class="check-list">
+          <li>Video disimpan di YouTube agar web tetap ringan.</li>
+          <li>GitHub Pages menjalankan halaman HTML, CSS, dan JavaScript.</li>
+          <li>JavaScript membaca waktu video, melakukan pause otomatis, menampilkan soal, dan menghitung skor.</li>
+          <li>Desain responsif membuat media nyaman dibuka di HP, laptop, dan PC.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <div id="questionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <p class="eyebrow">Pertanyaan Interaktif</p>
+      <h2 id="modalTitle">Pertanyaan</h2>
+      <p id="questionText"></p>
+
+      <div id="answerOptions" class="answer-options"></div>
+
+      <div id="feedbackBox" class="feedback hidden" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button id="continueBtn" class="primary-btn" type="button" disabled>Lanjutkan Video</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype dibuat untuk uji konsep media pembelajaran video interaktif berbasis web.</p>
+    </div>
+  </footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
